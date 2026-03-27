@@ -1,0 +1,117 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { Phone, Mail, MapPin, Sparkles, CheckCircle } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+
+export default function CleaningBusinessWebsite() {
+  return (
+    <div className="min-h-screen bg-white text-gray-800">
+      
+      {/* Hero Section */}
+      <section className="bg-gradient-to-r from-black to-gray-700 text-white py-20 px-6">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-8 items-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <h1 className="text-4xl md:text-5xl font-bold mb-4">
+              Professional Cleaning Services
+            </h1>
+            <p className="text-lg mb-6">
+              Professional cleaning for offices, houses, and cars. Reliable, affordable, and high-quality services you can trust.
+            </p>
+            <Button className="bg-white text-black hover:bg-gray-100">
+              Book Now
+            </Button>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6 }}
+          >
+            <img
+              src="https://images.unsplash.com/photo-1581578731548-c64695cc6952"
+              alt="Cleaning"
+              className="rounded-2xl shadow-lg"
+            />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section className="py-16 px-6">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-bold text-center mb-10">
+            Our Services
+          </h2>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {["House Cleaning", "Office Cleaning", "Car Cleaning"].map((service, index) => (
+              <Card key={index} className="rounded-2xl shadow-md">
+                <CardContent className="p-6">
+                  <Sparkles className="text-black mb-3" />
+                  <h3 className="text-xl font-semibold mb-2">
+                    {service}
+                  </h3>
+                  <p className="text-gray-600">
+                    Professional and reliable cleaning services tailored to your needs.
+                  </p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Us */}
+      <section className="bg-gray-50 py-16 px-6">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-bold text-center mb-10">
+            Why Choose Us
+          </h2>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {["Trusted Professionals", "Affordable Pricing", "Satisfaction Guaranteed"].map((item, index) => (
+              <div key={index} className="flex gap-3">
+                <CheckCircle className="text-black" />
+                <p className="text-lg">{item}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section className="py-16 px-6">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-3xl font-bold mb-6">Contact Us</h2>
+          
+          <div className="grid md:grid-cols-3 gap-6">
+            <div>
+              <Phone className="mx-auto mb-2 text-black" />
+              <p>0753 919 031</p>
+            </div>
+
+            <div>
+              <Mail className="mx-auto mb-2 text-black" />
+              <p>wonderwispcleaners@gmail.com</p>
+            </div>
+
+            <div>
+              <MapPin className="mx-auto mb-2 text-black" />
+              <p>Nairobi, Kenya</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-black text-white py-6 text-center">
+        <p>© 2026 Wonderwisp Cleaners. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
